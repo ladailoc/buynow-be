@@ -11,7 +11,10 @@ export function createApp(db: DatabaseSync): Express {
 
   app.use(
     cors({
-      origin: appConfig.corsOrigin.split(',').map((s) => s.trim()),
+      origin: appConfig.corsOrigin
+        .split(',')
+        .map((s) => s.trim().replace(/\/+$/, ''))
+        .filter(Boolean),
     })
   );
 
